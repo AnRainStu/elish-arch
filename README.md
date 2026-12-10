@@ -10,13 +10,15 @@
 | `boot.img`（下载） | 18,186,240 | `2d24bbe9c6ce63848f3eed18751378d39fabadb249561e3d789b52f85edf4206` |
 | `userdata.img`（解压所得） | 7,516,192,768（7 GiB） | `f0b91b3258615721b741baf4fdd3c62a0899a6202b8ee5060d197647c72e029b` |
 
-仓库中的 [`SHA256SUMS`](SHA256SUMS) 与同名 Release 资产一致。清单里的 `README.md` 哈希对应 Release 附带的版本说明；当前仓库页面是更新后的说明。先校验要刷的两个下载文件，再解压并校验 raw。`userdata.img.zst` 不能直接刷：
+仓库与 Release 提供相同的 `README.md` 和 [`SHA256SUMS`](SHA256SUMS)。先校验要刷的两个下载文件，再解压并校验 raw。`userdata.img.zst` 不能直接刷：
 
 ```sh
 grep -E '  (userdata\.img\.zst|boot\.img)$' SHA256SUMS | sha256sum -c - &&
   unzstd userdata.img.zst -o userdata.img &&
   grep -E '  userdata\.img$' SHA256SUMS | sha256sum -c -
 ```
+
+下载全部五个资产并完成解压后，可用 `sha256sum -c SHA256SUMS` 一次校验清单所列文件。
 
 ## 面板
 
